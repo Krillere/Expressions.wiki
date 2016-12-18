@@ -1,9 +1,9 @@
 ```
-program := func | func program | type | type program
+program := func | func program | objType | objType program
 
-func := "define" name ": " pars " -> " type block
+func := "define " name ": " pars " -> " type block
 
-type := "type" name "{" typeDecls "}"
+objType := "type " name "{" typeDecls "}"
 typeDecls := typeDecl | typeDecl ", " typeDecls
 typeDecl  := type name
 
@@ -54,10 +54,10 @@ boolLit  := "true" | "false"
 string   := """ (.*) """
 name     := (a-Z)(a-Z0-9'_)*
 
-arrayLit := "[" arrayLitConts "]"
+arrayLit      := "[" arrayLitConts "]"
 arrayLitConts := expr | expr ", " arrayLitConts
 
-type     := "String" | "Int" | "Char" | "Float" | "Bool" | "[" type "]" | funcType
+type := "String" | "Int" | "Char" | "Float" | "Bool" | "[" type "]" | funcType
 
 op := AND | OR | * | / | + | - | < | > | <= | >= | == | != | .
 ```
