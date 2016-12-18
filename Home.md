@@ -12,3 +12,5 @@ Here's a few code examples:
 Other:
 
 [How to compile](https://github.com/Krillere/Expressions/wiki/Compiling-from-Expressions-to-Cpp)
+
+[TextMate bundle scripts](https://github.com/Krillere/Expressions/wiki/TextMate-highlighting-grammar-file)
