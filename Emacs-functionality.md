@@ -39,3 +39,6 @@ Adds some functions for running, validating and compiling Expression code, along
     (setq expr-functions-regexp nil)
 
     (provide 'expr-mode)
+
+    ; Make .expr files open in expr-mode
+    (add-to-list 'auto-mode-alist '("\\.expr\\'" . expr-mode))
