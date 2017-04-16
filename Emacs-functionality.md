@@ -24,7 +24,7 @@ Adds some functions for running, validating and compiling Expression code, along
         (,expr-keywords-regexp . font-lock-keyword-face)
         ))
 
-    (define-derived-mode expr-mode c-mode "lsl mode"
+    (define-derived-mode expr-mode c-mode "expr mode"
       "Major mode for editing Expressions code"
       (setq font-lock-defaults '((expr-font-lock-keywords))))
 
