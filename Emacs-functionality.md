@@ -1,9 +1,9 @@
 Adds some functions for running, validating and compiling Expression code, along with a new major mode that adds highlighting.
 
     ; expr compile, run osv.
-    (defun expr () (interactive) (shell-command (concat "~/.expressions/expressions " buffer-file-name " ~/Desktop/expr.cpp")))
-    (defun expr-run () (interactive) (shell-command (concat "~/.expressions/expressions " buffer-file-name " ~/Desktop/expr.cpp run-clean")))
-    (defun expr-validate () (interactive) (shell-command (concat "~/.expressions/expressions " buffer-file-name " validate")))
+    (defun expr () (interactive) (shell-command (concat "~/.expressions/expressions \"" buffer-file-name "\" ~/Desktop/expr.cpp")))
+    (defun expr-run () (interactive) (shell-command (concat "~/.expressions/expressions \"" buffer-file-name "\" ~/Desktop/expr.cpp run-clean")))
+    (defun expr-validate () (interactive) (shell-command (concat "~/.expressions/expressions \"" buffer-file-name "\" validate")))
 
     ; Expr major mode
     (setq expr-keywords '("define" "lambda" "type" "if" "switch" "AND" "OR" "let") )
