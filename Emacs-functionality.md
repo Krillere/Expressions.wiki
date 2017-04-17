@@ -6,10 +6,10 @@ Adds some functions for running, validating and compiling Expression code, along
     (defun expr-validate () (interactive) (shell-command (concat "~/.expressions/expressions " buffer-file-name " validate")))
 
     ; Expr major mode
-    (setq expr-keywords '("define" "lambda" "type" "if" "switch") )
+    (setq expr-keywords '("define" "lambda" "type" "if" "switch" "AND" "OR" "let") )
     (setq expr-types '("Int" "Float" "String" "Char" "Bool"))
-    (setq expr-constants '("true" "false"))
-    (setq expr-functions '("min" "max" "filter" "map" "print" "error" "append" "first" "last" "tail" "init" "ends" "list"))
+    (setq expr-constants '("true" "false" "null"))
+    (setq expr-functions '("min" "max" "filter" "map" "print" "error" "append" "first" "last" "tail" "init" "ends" "list" "null" "length" "printLn" "writeFileContents" "getEnvironmentVariable" "even" "odd" "readFileContents"))
 
     (setq expr-keywords-regexp (regexp-opt expr-keywords 'words))
     (setq expr-type-regexp (regexp-opt expr-types 'words))
@@ -17,16 +17,22 @@ Adds some functions for running, validating and compiling Expression code, along
     (setq expr-functions-regexp (regexp-opt expr-functions 'words))
 
     (setq expr-font-lock-keywords
-      `(
-        (,expr-type-regexp . font-lock-type-face)
-        (,expr-constant-regexp . font-lock-constant-face)
-        (,expr-functions-regexp . font-lock-function-name-face)
-        (,expr-keywords-regexp . font-lock-keyword-face)
-        ))
+          `(
+            (,expr-type-regexp . font-lock-type-face)
+            (,expr-constant-regexp . font-lock-constant-face)
+            (,expr-functions-regexp . font-lock-function-name-face)
+            (,expr-keywords-regexp . font-lock-keyword-face)
+            ))
 
     (define-derived-mode expr-mode c-mode "expr mode"
       "Major mode for editing Expressions code"
-      (setq font-lock-defaults '((expr-font-lock-keywords))))
+      (setq font-lock-defaults '((expr-font-lock-keywords)))
+      (setq comment-start "#")
+      (setq comment-end "")
+
+      (modify-syntax-entry ?# "< b" expr-mode-syntax-table)
+      (modify-syntax-entry ?\n "> b" expr-mode-syntax-table)
+      )
 
     (setq expr-keywords nil)
     (setq expr-types nil)
