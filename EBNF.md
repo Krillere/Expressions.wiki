@@ -1,4 +1,3 @@
-```
 program := func | func program | objType | objType program
 
 func := "define " name ": " pars " -> " type block
@@ -12,7 +11,7 @@ block := "{" exprs "}"
 exprs = expr | expr exprs
 
 // if 1 == 2 { 1 } { 2 }
-if := "if" expr block block
+if := "if" expr block 'else' block
 
 switch := "switch" cases "else" expr
 cases  := case | case cases
@@ -27,7 +26,7 @@ varDecls := varDecl | varDecl ", " varDecls
 varDecl  := type name "=" expr"
 
 // For example: (Int, Int -> Int) takes two integers as parameter and returns integer
-funcType := "(" inpTypes "->" type ")" 
+funcType := "(" inpTypes "->" type ")"
 inpTypes := type | type ", " inpTypes
 
 // For example: lambda (Int a, Int b -> Int) { a + b }
@@ -60,4 +59,3 @@ arrayLitConts := expr | expr ", " arrayLitConts
 type := "String" | "Int" | "Char" | "Float" | "Bool" | "[" type "]" | funcType
 
 op := AND | OR | * | / | + | - | < | > | <= | >= | == | != | .
-```
